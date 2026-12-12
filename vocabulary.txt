@@ -1,0 +1,13 @@
+# Words and names that must be spelled exactly like this.
+# One per line. Lines starting with # are ignored.
+# Gemini ko ye list prompt me jaati hai, isliye spelling bilkul wahi rakho
+# jo output me chahiye.
+OpenCode
+Vinay
+Gemini
+Cargo
+pnpm
+WhatsApp
+YouTube
+Instagram
+Hinglish

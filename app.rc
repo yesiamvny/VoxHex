@@ -1,0 +1,5 @@
+// Resource script: the application manifest (so the OS knows this is a modern
+// desktop app) plus the VoxHex icon, so the exe, its shortcut, the taskbar and
+// Explorer all show the real icon instead of Windows' generic fallback.
+1 24 "app.manifest"
+1 ICON "dist\\VoxHex.ico"

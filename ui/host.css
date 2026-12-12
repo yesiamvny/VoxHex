@@ -1,0 +1,63 @@
+/* --- VoxHex window host ------------------------------------------------
+   The OS window is the frame now, so the design's own frame *is* the window:
+   full bleed, no rounding, no outer shadow. Everything else comes from the
+   design stylesheets, untouched. Keep this file limited to host concerns --
+   anything visual that belongs to the product goes in app.css. */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body { background: #07080C; }
+
+/* The design paints a floating 1120x720 "window" on a showcase page. Inside
+   the real window that would leave dead margins and a fake second frame. */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  height: auto !important;
+}
+
+.app {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Native windows do not let you drag a titlebar into a text selection. */
+.titlebar { user-select: none; }
+.win-controls span { user-select: none; }
+
+/* The showcase page is always tall enough for its two side columns; a real
+   window can be 620px tall, which would silently cut their last card. Let them
+   scroll instead of hiding content. */
+.rail, .side {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.rail::-webkit-scrollbar,
+.side::-webkit-scrollbar { width: 8px; }
+
+.rail::-webkit-scrollbar-thumb,
+.side::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.rail::-webkit-scrollbar-track,
+.side::-webkit-scrollbar-track { background: transparent; }
+
+/* A focus ring is required, but only for keyboard users: the design's own
+   hover states should not be doubled by a permanent outline. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

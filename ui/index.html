@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<title>VoxHex</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="host.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/>
+  </linearGradient>
+  <linearGradient id="gAgloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0F1729"/><stop offset="1" stop-color="#1B2540"/>
+  </linearGradient>
+  <linearGradient id="gBbar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/>
+  </linearGradient>
+  <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F5F7FF"/><stop offset="1" stop-color="#DCE3FF"/>
+  </linearGradient>
+  <linearGradient id="gCgrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/>
+  </linearGradient>
+
+  <symbol id="ico-a" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" rx="232" fill="url(#gA)"/>
+    <rect width="1024" height="1024" rx="232" fill="url(#gAgloss)"/>
+    <g fill="#fff">
+      <rect x="392" y="196" width="240" height="404" rx="120"/>
+      <rect x="480" y="686" width="64" height="96" rx="32"/>
+      <rect x="368" y="782" width="288" height="64" rx="32"/>
+    </g>
+    <path d="M296 452 a216 216 0 0 0 432 0" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round"/>
+    <g fill="#8B5CF6" opacity=".16">
+      <rect x="440" y="268" width="144" height="20" rx="10"/>
+      <rect x="440" y="330" width="144" height="20" rx="10"/>
+      <rect x="440" y="392" width="144" height="20" rx="10"/>
+    </g>
+  </symbol>
+
+  <symbol id="ico-b" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" rx="232" fill="url(#gB)"/>
+    <rect x="34" y="34" width="956" height="956" rx="204" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="8"/>
+    <path d="M212 300a112 112 0 0 1 112-112h376a112 112 0 0 1 112 112v292a112 112 0 0 1-112 112H470l-138 116a22 22 0 0 1-36-17V704h-2a82 82 0 0 1-82-82z" fill="#fff"/>
+    <g fill="url(#gBbar)">
+      <rect x="316" y="386" width="56" height="152" rx="28"/>
+      <rect x="404" y="330" width="56" height="264" rx="28"/>
+      <rect x="492" y="288" width="56" height="348" rx="28"/>
+      <rect x="580" y="356" width="56" height="212" rx="28"/>
+      <rect x="668" y="404" width="56" height="116" rx="28"/>
+    </g>
+  </symbol>
+
+  <symbol id="ico-c" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" rx="232" fill="url(#gC)"/>
+    <rect x="34" y="34" width="956" height="956" rx="204" fill="none" stroke="#0B1020" stroke-opacity=".08" stroke-width="8"/>
+    <g fill="#0B1020" opacity=".82">
+      <rect x="232" y="268" width="560" height="60" rx="30"/>
+      <rect x="232" y="392" width="448" height="60" rx="30"/>
+      <rect x="232" y="516" width="512" height="60" rx="30"/>
+      <rect x="232" y="640" width="320" height="60" rx="30"/>
+    </g>
+    <circle cx="712" cy="712" r="176" fill="url(#gCgrad)"/>
+    <circle cx="712" cy="712" r="176" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="8"/>
+    <g fill="#fff">
+      <rect x="670" y="592" width="84" height="150" rx="42"/>
+      <rect x="700" y="748" width="24" height="42" rx="12"/>
+      <rect x="654" y="784" width="116" height="26" rx="13"/>
+    </g>
+    <path d="M636 668 a76 76 0 0 0 152 0" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- UI glyphs -->
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3M8.5 21h7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M9 4h4.5A1.5 1.5 0 0 1 15 5.5v13a1.5 1.5 0 0 1-1.5 1.5H9Z"/><path d="M15 7.5 18.6 8a1.5 1.5 0 0 1 1.2 1.7l-1.3 8"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H1a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 2.6 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H7a1.7 1.7 0 0 0 1-1.5V1a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V7a1.7 1.7 0 0 0 1.5 1H23a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" transform="translate(0.6,0.6) scale(0.94)"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/><path d="M6.5 7 7.4 19a2 2 0 0 0 2 1.9h5.2a2 2 0 0 0 2-1.9L17.5 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.4 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.4-3.8-8.5S9.5 5.9 12 3.5Z"/></symbol>
+  <symbol id="i-kb" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></symbol>
+</defs></svg>
+
+    <div class="stage">
+      <div class="app" id="appWin">
+        <!-- titlebar -->
+        <div class="titlebar">
+          <div class="tb-name">
+            <div class="art"><svg><use href="#ico-a"/></svg></div>
+            <span>VoxHex — Record</span>
+          </div>
+          <div class="win-controls">
+            <span>—</span><span>▢</span><span class="close">✕</span>
+          </div>
+        </div>
+
+        <div class="app-body">
+          <!-- rail -->
+          <aside class="rail">
+            <div class="rail-brand">
+              <div class="art"><svg><use href="#ico-a"/></svg></div>
+              <div>
+                <b>VoxHex</b>
+                <small>speech → text</small>
+              </div>
+            </div>
+
+            <div class="nav-item active" data-nav="record">
+              <svg><use href="#i-mic"/></svg> Record <span class="kbd-mini">Alt</span>
+            </div>
+            <div class="nav-item" data-nav="library">
+              <svg><use href="#i-lib"/></svg> Library
+            </div>
+            <div class="nav-item" data-nav="settings">
+              <svg><use href="#i-set"/></svg> Settings
+            </div>
+
+            <div class="rail-sep"></div>
+            <div class="rail-label">Recent</div>
+            <div id="railRecent"></div>
+          </aside>
+
+          <!-- main -->
+          <div class="main">
+            <div class="topbar">
+              <div>
+                <h3 id="pageTitle">Record</h3>
+                <div class="crumb">Everything you say, written down.</div>
+              </div>
+              <div class="spacer"></div>
+              <div class="searchbox"><svg><use href="#i-search"/></svg> Search transcripts</div>
+              <div class="hotkey">Hold <kbd>Alt</kbd></div>
+              <div class="avatar">V</div>
+            </div>
+
+            <!-- VIEW: RECORD -->
+            <div class="view active" data-view="record">
+              <div class="view-inner">
+                <div class="rec-grid">
+                  <!-- left -->
+                  <div class="panel">
+                    <div class="panel-head">
+                      <span class="status-pill" id="pill"><span class="d"></span><span id="pillText">Ready</span></span>
+                      <span style="font-size:11px;color:#6B7387" id="langChip">Hinglish</span>
+                      <span class="status-pill" id="engineChip" style="display:none"><span class="d" style="background:#22D3EE"></span>cloud</span>
+                      <span class="timer" id="timer">00:00</span>
+                    </div>
+
+                    <div class="rec-stage">
+                      <div class="viz" id="viz"></div>
+
+                      <div class="mic-ring" id="micRing">
+                        <div class="halo"></div>
+                        <div class="halo"></div>
+                        <button class="mic-btn" id="micBtn" title="Start / stop recording">
+                          <svg id="micIcon"><use href="#i-mic"/></svg>
+                        </button>
+                      </div>
+
+                      <p class="rec-hint">Hold <kbd>Alt</kbd>, speak, release · or click mic</p>
+
+                      <div class="transcript">
+                        <div class="chip-row">
+                          <span class="tlang">live</span>
+                          <span class="tlang" style="color:#8B93A8">mic: <span id="micName">Default input</span></span>
+                          <span style="margin-left:auto;font-size:10px;color:#57607A" id="wordCount">0 words</span>
+                        </div>
+                        <div class="ttext" id="ttext"><span class="muted">Hold Alt and speak — your words will appear here.</span></div>
+                      </div>
+
+                      <div class="actions">
+                        <button class="btn primary" id="btnCopy" disabled><svg><use href="#i-copy"/></svg> Copy <span class="k">Ctrl+C</span></button>
+                        <button class="btn" id="btnInsert" disabled><svg><use href="#i-bolt"/></svg> Insert at cursor</button>
+                        <button class="btn" id="btnSave" disabled><svg><use href="#i-save"/></svg> Save .txt</button>
+                        <div class="grow"></div>
+                        <button class="btn" id="btnClear" title="Clear"><svg><use href="#i-trash"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- right column -->
+                  <div class="side">
+                    <div class="panel">
+                      <div class="panel-head"><h4>Session</h4><span class="right"><span class="status-pill done" id="modelPill"><span class="d"></span><span id="modelPillText">ready</span></span></span></div>
+                      <div class="rows">
+                        <div class="row">
+                          <span class="lbl">Engine</span>
+                          <span class="val">
+                            <span class="seg" id="engineSeg"><span class="off" data-eng="local" title="Local engine arrives in Phase 2">Local</span><span class="on" data-eng="cloud">Cloud</span></span>
+                          </span>
+                        </div>
+                        <div class="row">
+                          <span class="lbl">Output</span>
+                          <span class="val">
+                            <span class="seg" id="outSeg"><span class="on" data-out="paste">Paste</span><span data-out="clipboard">Clipboard</span><span class="off" data-out="file" title="File output arrives with the Library (Phase 3)">File</span></span>
+                          </span>
+                        </div>
+                        <div class="row">
+                          <span class="lbl">Language</span>
+                          <span class="val"><span class="selectish" id="langVal" title="Click to switch">Hinglish <svg><use href="#i-chev"/></svg></span></span>
+                        </div>
+                        <div class="row">
+                          <span class="lbl">Model</span>
+                          <span class="val"><span class="selectish" id="modelVal" title="Click to switch"><span id="modelName">—</span> <svg><use href="#i-chev"/></svg></span></span>
+                        </div>
+                        <div class="row">
+                          <span class="lbl">Punctuation &amp; grammar</span>
+                          <span class="val"><span class="switch" data-set="correct"></span></span>
+                        </div>
+                        <div class="row">
+                          <span class="lbl">Roman script</span>
+                          <span class="val"><span class="switch" data-set="roman"></span></span>
+                        </div>
+                        <div class="row">
+                          <span class="lbl">Save to history</span>
+                          <span class="val"><span class="switch" data-set="history"></span></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="panel">
+                      <div class="panel-head"><h4>Recent</h4><span class="right" style="font-size:10.5px;color:#6B7387" id="recentCount"></span></div>
+                      <div class="recent-list" id="recentList"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW: LIBRARY -->
+            <div class="view" data-view="library">
+              <div class="view-inner">
+                <div class="lib-head">
+                  <h2>Library</h2>
+                  <span class="count" id="libCount">0 transcripts</span>
+                  <div class="filters">
+                    <span class="f on">All</span><span class="f">Mic</span><span class="f">Files</span><span class="f">Meetings</span><span class="f">Starred</span>
+                  </div>
+                </div>
+
+                <div class="lib-body">
+                  <div class="lib-rows" id="libRows"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW: SETTINGS -->
+            <div class="view" data-view="settings">
+              <div class="view-inner">
+                <div class="lib-head"><h2>Settings</h2></div>
+                <div class="set-body">
+                  <div class="set-nav" id="setNav">
+                    <span class="on" data-panel="audio">Audio</span>
+                    <span data-panel="models">Models</span>
+                    <span data-panel="hotkeys">Hotkeys</span>
+                    <span data-panel="appearance">Appearance</span>
+                    <span data-panel="privacy">Privacy</span>
+                  </div>
+
+                  <div>
+                    <div class="set-panel active" data-panel="audio">
+                      <h4>Microphone</h4>
+                      <p class="desc">Input device used for the next recording.</p>
+                      <div class="field"><label>Input device</label><div class="input"><span id="setMic">Default input</span></div>
+                        <div class="meter" id="meter"></div>
+                        <div style="font-size:10.5px;color:#5F6879;margin-top:6px" id="meterText">Live input level</div>
+                      </div>
+                      <div class="field"><label>Language</label><div class="input"><span id="setLang">Hinglish</span></div></div>
+                    </div>
+
+                    <div class="set-panel" data-panel="models">
+                      <h4>Engine</h4>
+                      <p class="desc">The engine that transcribes your speech right now.</p>
+
+                      <div class="model-card on"><div class="mc-ic"><svg><use href="#i-bolt"/></svg></div><div><b id="provCard">Cloud</b><span id="provCardDesc">Speech to text</span></div><span class="right" id="provCardRight">active</span></div>
+                      <div class="model-card"><div class="mc-ic"><svg><use href="#i-bolt"/></svg></div><div><b>Local</b><span>Offline Whisper — coming soon</span></div><span class="right">planned</span></div>
+
+                      <div class="field" style="margin-top:16px"><label>Provider</label><div class="input"><span id="setProvider">—</span></div></div>
+                      <div class="field"><label>Model</label><div class="input"><span id="setModel">—</span></div></div>
+                      
+                      <div class="field" style="margin-top:16px">
+                        <label>Status</label>
+                        <div class="input" style="display:flex;align-items:center;gap:8px">
+                          <span id="provStatus" style="flex:1">Ready</span>
+                          <button id="testProvBtn" style="padding:4px 10px;background:var(--accent);border:0;color:#000;border-radius:6px;font-size:11px;cursor:pointer">Test</button>
+                          <button id="connectProvBtn" style="padding:4px 10px;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:6px;font-size:11px;cursor:pointer">Connect</button>
+                          <button id="disconnectProvBtn" style="padding:4px 10px;background:transparent;border:1px solid #FF4D6D;color:#FF4D6D;border-radius:6px;font-size:11px;cursor:pointer">Disconnect</button>
+                        </div>
+                      </div>
+                      
+                      <div class="field" style="margin-top:12px">
+                        <label>Available models</label>
+                        <div class="input"><span id="availableModels" style="font-size:10px;color:#5F6879">—</span></div>
+                      </div>
+                    </div>
+
+                    <div class="set-panel" data-panel="hotkeys">
+                      <h4>Hotkeys</h4>
+                      <p class="desc">Kisi bhi app me kaam karein.</p>
+                      <div class="hk-row">Push-to-talk (hold) <span class="keys"><kbd>Alt</kbd></span></div>
+                      <div class="hk-row">Quick tap = normal Alt <span class="keys"><kbd>Alt</kbd> &lt; 220 ms</span></div>
+                      <div class="hk-row">Copy last transcript <span class="keys hk-later">arrives in Phase 3</span></div>
+                      <div class="hk-row">Open VoxHex <span class="keys hk-later">tray icon</span></div>
+                      <div class="hk-row" style="border:0">Cancel recording <span class="keys"><kbd>Esc</kbd></span></div>
+                    </div>
+
+                    <div class="set-panel" data-panel="appearance">
+                      <h4>Appearance</h4>
+                      <p class="desc">Theme, transparency and density controls arrive in a later phase.</p>
+                    </div>
+
+                    <div class="set-panel" data-panel="privacy">
+                      <h4>Privacy</h4>
+                      <p class="desc">Audio leaves the device only while the cloud engine transcribes a recording. Transcript storage controls arrive with the Library (Phase 3).</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="statusbar">
+              <div class="ok" id="engineStatus"><span class="dotg"></span> Starting…</div>
+              <div id="langStat">Hinglish</div>
+              <div class="right"><span id="verStat">VoxHex</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div class="toast" id="toast"><span class="dot-ok"></span><span id="toastText">Copied</span></div>
+<script src="app.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

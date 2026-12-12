@@ -1,0 +1,30 @@
+# --- build output -----------------------------------------------------------
+target/
+
+# --- local machine config / toolchain ---------------------------------------
+.cargo/
+
+# --- secrets: never commit keys ---------------------------------------------
+api_key.txt
+groq_key.txt
+*_key.txt
+.env
+.env.*
+
+# --- runtime state (per-machine, contains personal dictation data) -----------
+VoxHex.json
+config.json
+VoxHex.log
+*.log
+test-out.txt
+history/
+transcripts/
+webview/
+
+# --- deployment folder -------------------------------------------------------
+# Only the icon is needed in the repo (app.rc embeds it and the tray loads it).
+dist/*
+!dist/VoxHex.ico
+
+# --- internal QA screenshots ------------------------------------------------
+shots/

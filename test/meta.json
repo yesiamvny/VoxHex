@@ -1,0 +1,12 @@
+{
+ "voice": "bm_george",
+ "speed": 0.95,
+ "made": [
+  {
+   "out": "E:/OPEN CODE/Tools/dictate/test/hinglish.wav",
+   "secs": 9.95,
+   "sr": 24000,
+   "text": "Mujhe kal tak yeh project poora karna hai, aur phir Vinay ko report bhejni hai. OpenCode ka link bhi copy kar dena."
+  }
+ ]
+}
